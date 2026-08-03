@@ -8,22 +8,28 @@ Esta version usa funciones basicas
 
 import datetime
 
-def responder_saludo():
+def responder_saludo(mensaje=None):
     return "Hola, soy ODIN. ¿En qué puedo ayudarte?"
 
 
 
-def responder_hora():
+def responder_hora(mensaje=None):
     hora_actual = datetime.datetime.now().strftime("%H:%M:%S")
     return f"Son las {hora_actual}."
 
 
-def responder_clima():
+def responder_clima(mensaje=None):
     return "Hoy no tengo acceso al clima real todavía, pero seguro hace buen día."
 
 
+def responder_recordatorio(mensaje):
+    recordatorio = mensaje.split("recuerdame")[1].strip()
+    if not recordatorio:
+        return "No especificaste qué recordarte."
+    return f"Listo te voy a recordar {recordatorio}"
 
-def responder_despedida():
+
+def responder_despedida(mensaje=None):
     return "Nos vemos , que tengas un buen dia"
 
 
@@ -35,14 +41,14 @@ def procesar_mensaje(mensaje):
         "saludo": responder_saludo,
         "hora": responder_hora,
         "clima": responder_clima,
-        "despedida": responder_despedida
+        "recuerdame": responder_recordatorio
     }
     for palabra_clave, funcion in palabras_clave.items():
         if palabra_clave in mensaje_normalizado:
-            palabras.append(funcion())
+            palabras.append(funcion(mensaje_normalizado))
 
     if mensaje_normalizado in ("salir", "adiós", "chau"):
-        palabras.append(responder_despedida())
+        palabras.append(responder_despedida(mensaje_normalizado))
     return " ".join(palabras) if palabras else "Todavia no se responder a eso, pero estoy aprendiendo"
 
 
