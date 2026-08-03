@@ -21,13 +21,18 @@ def responder_hora(mensaje=None):
 def responder_clima(mensaje=None):
     return "Hoy no tengo acceso al clima real todavía, pero seguro hace buen día."
 
-
+listado_recordatorios = []
 def responder_recordatorio(mensaje):
     recordatorio = mensaje.split("recuerdame")[1].strip()
     if not recordatorio:
         return "No especificaste qué recordarte."
+    listado_recordatorios.append(recordatorio)
     return f"Listo te voy a recordar {recordatorio}"
 
+def responder_lista_recordatorios(mensaje=None):
+    if not listado_recordatorios:
+        return "No tienes recordatorios pendientes."
+    return "Tus recordatorios son: " + ", ".join(listado_recordatorios)
 
 def responder_despedida(mensaje=None):
     return "Nos vemos , que tengas un buen dia"
@@ -41,7 +46,9 @@ def procesar_mensaje(mensaje):
         "saludo": responder_saludo,
         "hora": responder_hora,
         "clima": responder_clima,
-        "recuerdame": responder_recordatorio
+        "recuerdame": responder_recordatorio,
+        "recordatorios": responder_lista_recordatorios
+
     }
     for palabra_clave, funcion in palabras_clave.items():
         if palabra_clave in mensaje_normalizado:
